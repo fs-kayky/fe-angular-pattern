@@ -1,0 +1,30 @@
+<div class="card">
+  <p-toolbar styleClass="shadow-2" [hidden]="false">
+    <ng-template pTemplate="start">
+      <app-sidebar></app-sidebar>
+    </ng-template>
+
+    <ng-template pTemplate="end">
+
+      <div (click)="openNotification()" class="flex justify-content-center align-items-center mr-4 cursor-pointer notification-wrapper">
+        <i *ngIf="unseenCount === 0" class="pi pi-bell notification"></i>
+        <i *ngIf="unseenCount > 0" class="pi pi-bell notification notification--active" pBadge [value]="unseenCount.toString()" severity="danger"></i>
+      </div>
+
+      <div>
+        <app-grid-menu></app-grid-menu>
+      </div>
+
+      <div class="flex align-items-center justify-content-center gap-2">
+        <div class="hidden md:flex flex-column">
+          <h3 class="font-medium">{{userData?.user?.firstName}} {{userData?.user?.lastName}}</h3>
+          <span class="text-sm" [ngStyle]="{color: 'var(--primary-color)'}" class="font-semibold">{{primaryRole}}</span>
+        </div>
+
+        <app-profile></app-profile>
+
+      </div>
+    </ng-template>
+
+  </p-toolbar>
+</div>

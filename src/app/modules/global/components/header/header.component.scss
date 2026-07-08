@@ -1,0 +1,208 @@
+.p-toolbar {
+  position: sticky;
+  position: -webkit-sticky; // Needed for Safari browsers.
+  z-index: 10000; // This prevents elements to be seen through the toolbar.
+  top: 0; // Required for "position: sticky" to take effect.
+}
+
+.notification {
+  font-size: 1.3rem;
+  cursor: pointer;
+  background-color: transparent;
+  border: none;
+  position: relative;
+  animation: none;
+
+  &--active {
+    animation: balancar 2.5s ease-in-out infinite;
+  }
+
+  @keyframes balancar {
+    0% {
+      transform: rotate(12deg);
+    }
+    50% {
+      transform: rotate(-12deg);
+    }
+    100% {
+      transform: rotate(12deg);
+    }
+  }
+}
+
+.notification-wrapper {
+  position: relative;
+}
+
+.popover_body {
+  max-width: 720px;
+  min-width: 400px;
+  padding: 15px;
+  // background-color: var(--surface-overlay);
+  border-radius: 1rem;
+  // color: var(--text-color);
+}
+
+.user-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.top-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  .modal {
+    cursor: pointer;
+    transition: color 0.3s;
+
+    // &:hover {
+    // }
+  }
+
+  .user_email {
+    font-size: 12px;
+    font-weight: 300;
+
+    h3 {
+      font-weight: 600;
+      transition: text-decoration 0.2s;
+    }
+
+    &:hover {
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  }
+}
+
+.middle-section {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  .user-img {
+    display: flex;
+    justify-content: center;
+  }
+
+  .user-name {
+    display: flex;
+    justify-content: center;
+
+    h3 {
+      font-size: 20px;
+      font-weight: 300;
+    }
+  }
+
+  .user-config-btn {
+    display: flex;
+    justify-content: center;
+
+    .btn-wrapper {
+      padding: 10px;
+      border-radius: 15px;
+      transition: all 300ms ease-in-out;
+      cursor: pointer;
+
+      h3 {
+        font-size: 16px;
+        font-weight: 500;
+      }
+
+      &:hover {
+        h3 {
+          font-weight: 600;
+        }
+      }
+    }
+  }
+}
+
+.user-avatar {
+  cursor: pointer;
+  border: 2px solid #053;
+}
+
+.bottom-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.top-card,
+.content-card,
+.bottom-card {
+  padding: 20px;
+  display: flex;
+  cursor: pointer;
+  transition: background-color 300ms;
+  background-color: #053;
+  border-color: #053;
+  color: white;
+
+  &:hover {
+    // background-color: var(--surface-hover, #969696);
+  }
+}
+
+.top-card {
+  border-top-left-radius: 15px;
+  border-top-right-radius: 15px;
+
+  border-bottom-left-radius: 0px;
+  border-bottom-right-radius: 0px;
+}
+
+.content-card {
+  border-radius: 0px;
+}
+
+.bottom-card {
+  border-bottom-left-radius: 15px;
+  border-bottom-right-radius: 15px;
+  border-top-left-radius: 0px;
+  border-top-right-radius: 0px;
+
+  align-items: center;
+  gap: 1rem;
+
+  h3 {
+    font-size: 16px;
+    font-weight: 500;
+  }
+}
+
+.avatar-ring {
+  position: relative;
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 50%;
+  background: conic-gradient(#1fa97c, #3174f1, #f6ad01, #e92d18, #1fa97c);
+  cursor: pointer;
+}
+
+/* Remove interferência visual */
+.header-image {
+  padding: 0.1em;
+  border-radius: 50%;
+  background: var(--p-primary-inverse-color);
+}
+
+.inside-avatar-ring {
+  position: relative;
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 50%;
+  background: conic-gradient(#1fa97c, #3174f1, #f6ad01, #e92d18, #1fa97c);
+}
+
+.insider-image {
+  padding: 0.1rem;
+  border-radius: 50%;
+  background: var(--p-primary-inverse-color);
+}

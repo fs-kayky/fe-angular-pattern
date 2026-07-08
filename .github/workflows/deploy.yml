@@ -1,0 +1,39 @@
+name: Deploy FrontEnd Agular
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+    paths:
+      - "**"
+
+jobs:
+  deploy-prod:
+    runs-on: vm-docker-iaas
+    environment: production
+    if: ${{ (github.ref == 'refs/heads/master') || (github.ref == 'refs/heads/main') }}
+    steps:
+      - name: Git checkout v3
+        uses: actions/checkout@v3
+
+      - name: Use node 22
+        uses: actions/setup-node@v3
+        with:
+          node-version: 22
+          architecture: "x64"
+
+      - name: Debug deploy date TZ
+        run: echo "Running at! $(date +%Y%m%d-%H:%M:%S)"
+
+      - name: Renomear container atual para rollback
+        run: '[ -z "$(docker images -q master-front:latest)" ] || docker tag master-front:latest master-front:bkp-$(date +%Y%m%d-%H%M%S)'
+
+      - name: Build da imagem
+        run: docker compose build --build-arg BUILD_DATE=$(date +%Y%m%d-%H%M%S) master-front
+
+      - name: Start da aplicação
+        run: docker compose up -d --force-recreate master-front
+
+      - name: Mantém apenas as últimas 07 imagens de master-front
+        run: if [ $(docker image ls --all -q master-front | sed -n 7,1000p | wc -l ) -ge 1 ]; then docker rmi -f $(docker image ls --all -q master-front | sed -n 7,1000p); fi

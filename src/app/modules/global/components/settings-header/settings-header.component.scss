@@ -1,0 +1,39 @@
+.header-body {
+  height: 4.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.2rem;
+  padding-inline: 1.5rem;
+}
+
+.header-name {
+  display: flex;
+  align-items: center;
+}
+
+.header-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logo-img {
+  height: 2%;
+  width: 3%;
+  height: auto;
+}
+
+.logo-img, .header-text{
+    cursor: pointer;
+}
+
+@media screen and (max-width: 600px) {
+  .logo-img {
+    width: 15%;
+  }
+
+  .header-text {
+    display: none;
+  }
+}

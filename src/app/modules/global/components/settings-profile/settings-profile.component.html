@@ -1,0 +1,214 @@
+<div class="profile-container">
+
+    <div class="profile-header">
+
+        <span>
+            @if (isMobile) {
+            <i class="pi pi-arrow-left go-back-button" (click)="goBack()"></i>
+            } Informações pessoais</span>
+
+        <div class="profile-subheader">
+            Gerencie detalhes que deixam sua conta Baggagio ainda melhor para você!
+        </div>
+
+    </div>
+
+    @if(isLoading) {
+
+    <div class="loading">
+        <app-loading></app-loading>
+    </div>
+
+    } @else {
+
+    <div class="profile-options">
+        @for (option of profileOptions; track option.label) {
+        <div class="option" [ngClass]="option.class" (click)="option.action?.()">
+
+            <div class="option-icon" [ngClass]="option.icon"></div>
+
+            <div class="option-content">
+                <div class="option-label">{{ option.label }}</div>
+                @if(option.value) {
+                <div class="option-info">{{ option.value }}</div>
+                }
+            </div>
+
+            @if(option.specialOption) {
+            <p-avatar class="option-extra" [image]="avatarUrl" shape="circle" size="large"></p-avatar>
+            }
+
+        </div>
+        }
+    </div>
+
+    }
+
+</div>
+
+<p-dialog header="Atualizar Nome" class="dialog" [draggable]="false" [(visible)]="nameDialogVisible" [modal]="true"
+    [closable]="true" [style]="{ width: '34rem' }">
+
+    @if(updateNameLoading) {
+
+    <div class="mt-8 mb-8">
+        <app-loading />
+    </div>
+
+    } @else {
+
+    <form [formGroup]="userEditForm" class="container-edit-dialog">
+
+        <div class="form-element mt-3">
+            <p-floatlabel>
+                <div class="form-field">
+                    <input id="nome" type="text" pInputText name="firstName" formControlName="firstName" />
+                    <label class="form-label" for="firstName">Nome</label>
+                </div>
+            </p-floatlabel>
+        </div>
+        <div class="form-element">
+            <p-floatlabel>
+                <div class="form-field">
+                    <input id="nome" type="text" pInputText name="lastName" formControlName="lastName" />
+                    <label class="form-label" for="lastName">Sobrenome</label>
+                </div>
+            </p-floatlabel>
+        </div>
+
+        <div class="flex justify-content-center gap-2 mt-1">
+            <button pButton type="button" label="Voltar" (click)="nameDialogVisible = false" icon="pi pi-arrow-left"
+                severity="danger"></button>
+            <button pButton type="submit" label="Atualizar" (click)="updateInfo()" icon="pi pi-check"
+                severity="success"></button>
+        </div>
+
+    </form>
+
+    }
+
+</p-dialog>
+
+<p-dialog header="Atualizar Foto de Perfil" class="dialog" [draggable]="false" [(visible)]="avatarDialogVisible"
+    [modal]="true" [closable]="true" [style]="{ width: '34rem' }" (onHide)="onAvatarDialogHide()">
+
+    @if(updateAvatarLoading) {
+
+    <div class="mt-8 mb-8">
+        <app-loading />
+    </div>
+
+    } @else {
+
+    <div class="flex flex-column align-items-center gap-3">
+
+
+        @if(!resizeAvatarVisible) {
+
+        <div class="avatar-wrapper relative cursor-pointer display-inline" (click)="triggerUpload()">
+            @if(imagePreview) {
+            <p-avatar class="avatar-icon" [image]="imagePreview" shape="circle" size="large"></p-avatar>
+            } @else {
+            <p-avatar class="avatar-icon" [image]="avatarUrl" shape="circle" size="large"></p-avatar>
+            }
+
+            <div class="overlay-content">
+                <i class="pi pi-camera text-white text-4xl mb-2"></i>
+                <span class="text-white font-bold">Alterar</span>
+            </div>
+        </div>
+
+        <span> Clique na imagem para selecionar uma nova foto de perfil </span>
+
+        <p-fileupload #fileUpload mode="basic" chooseLabel="Selecionar nova foto" accept="image/png,image/jpeg"
+            [fileLimit]="1" [maxFileSize]="1000000" (onSelect)="onFileSelect($event.files[0])" [auto]="true"
+            [style]="{'display': 'none'}">
+        </p-fileupload>
+
+        }
+        <!-- CROP AREA (só aparece quando seleciona um arquivo) -->
+        @if(resizeAvatarVisible && selectedAvatarFile) {
+
+        <div class="avatar-cropper-container">
+
+            <div class="avatar-cropper-header">
+                <h3>Redimensionar imagem</h3>
+                <p>
+                    Ajuste o enquadramento da foto mantendo seu rosto centralizado.
+                    Essa imagem será usada como seu avatar.
+                </p>
+            </div>
+
+            <div class="avatar-cropper-body">
+                <image-cropper [imageFile]="selectedAvatarFile" [maintainAspectRatio]="true" [aspectRatio]="1 / 1"
+                    [resizeToWidth]="512" format="webp" output="blob" (imageCropped)="onImageCropped($event)">
+                </image-cropper>
+            </div>
+
+            <small class="avatar-tip">
+                Arraste para reposicionar e use o zoom para ajustar
+            </small>
+
+        </div>
+
+        }
+
+        <div class="flex justify-content-center gap-2 mt-1">
+            <button pButton type="button" label="Voltar" (click)="avatarDialogVisible = false" icon="pi pi-arrow-left"
+                severity="danger"></button>
+
+            @if(!resizeAvatarVisible) {
+
+            <button pButton type="submit" label="Atualizar" [disabled]="!imageFile" (click)="updateAvatar()"
+                icon="pi pi-check" severity="success"></button>
+
+            }
+
+            @if(resizeAvatarVisible) {
+
+            <button pButton type="submit" label="Confirmar foto" [disabled]="!imageFile" icon="pi pi-check" (click)="confirmPhoto()"
+                severity="success"></button>
+
+            }
+
+        </div>
+
+    </div>
+    }
+
+</p-dialog>
+
+<p-dialog header="Atualizar Nome de Usuário" class="dialog" [draggable]="false" [(visible)]="usernameDialogVisible"
+    [modal]="true" [closable]="true" [style]="{ width: '34rem' }">
+
+    @if(updateUsernameLoading) {
+
+    <div class="mt-8 mb-8">
+        <app-loading />
+    </div>
+
+    } @else {
+
+    <form [formGroup]="userEditForm" class="container-edit-dialog">
+
+        <div class="form-element mt-3">
+            <p-floatlabel>
+                <div class="form-field">
+                    <input id="nome" type="text" pInputText name="username" formControlName="username" />
+                    <label class="form-label" for="username">Nome de Usuário</label>
+                </div>
+            </p-floatlabel>
+        </div>
+
+        <div class="flex justify-content-center gap-2 mt-1">
+            <button pButton type="button" label="Voltar" (click)="usernameDialogVisible = false" icon="pi pi-arrow-left"
+                severity="danger"></button>
+            <button pButton type="submit" label="Atualizar" (click)="updateInfo()" icon="pi pi-check"
+                severity="success"></button>
+        </div>
+
+    </form>
+
+    }
+
+</p-dialog>

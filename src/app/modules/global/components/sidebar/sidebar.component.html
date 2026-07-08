@@ -1,0 +1,113 @@
+<div class="shadow-div" [ngStyle]="{'display': sidebarVisible ? 'inline': 'none', 'opacity': sidebarVisible ? '1': '0'}"
+    (click)="customClose()"></div>
+<div class="main-div">
+    <p-drawer #sidebarRef [(visible)]="sidebarVisible" [modal]="false">
+        <ng-template pTemplate="headless">
+            <div class="flex flex-column h-full">
+                <div class="flex align-items-center justify-content-between px-4 pt-3 flex-shrink-0">
+                    <span class="inline-flex align-items-center gap-2">
+                        <img src="../../../assets/images/bg-logo.png" class="logo-img" />
+                        <span class="text-2xl font-medium" [ngStyle]="{color: '#054'}">BAGAGGIO</span>
+                    </span>
+                    <span class="close-icon">
+                        <button type="button" (click)="customClose()">
+                            <i class="pi pi-times" [ngStyle]="{color: 'var(--green-50)'}"></i>
+                        </button>
+                    </span>
+                </div>
+                <div class="overflow-y-auto">
+                    @for (route of availableRoutes; track $index) {
+                    <ul class="list-none p-3 m-0">
+                        <li>
+                            <div pRipple pStyleClass="@next" enterClass="hidden" enterActiveClass="animate-slidedown"
+                                leaveToClass="hidden" leaveActiveClass="animate-slideup"
+                                class="p-3 flex align-items-center justify-content-between text-600 cursor-pointer p-ripple">
+                                <span class="font-medium">{{ route.name }}</span>
+                                <i class="pi pi-chevron-down"></i>
+                            </div>
+
+                            <ul class="list-none p-0 m-0 overflow-hidden" [ngClass]="{'hidden': route.hidden}">
+                                @for (childrenRoute of route.modules; track $index) {
+                                @if (childrenRoute.routes.length > 0) {
+                                <li>
+                                    <a pRipple pStyleClass="@next" enterClass="hidden"
+                                        enterActiveClass="animate-slidedown" leaveToClass="hidden"
+                                        leaveActiveClass="animate-slideup"
+                                        class="flex align-items-center cursor-pointer p-3 border-round text-700 hover:surface-100 transition-duration-150 transition-colors p-ripple">
+                                        <i class="mr-2" [class]="childrenRoute.icon + ' mr-2'"></i>
+                                        <span class="font-medium">{{ childrenRoute.name }}</span>
+                                        <i class="pi pi-chevron-down ml-auto"></i>
+                                    </a>
+
+                                    <ul class="list-none py-0 pl-3 pr-0 m-0 overflow-y-hidden transition-all transition-duration-400 transition-ease-in-out"
+                                        [ngClass]="{'hidden': childrenRoute.hidden}">
+                                        @for (grandchildRoute of childrenRoute.routes; track $index) {
+                                        <li>
+                                            @if (grandchildRoute.routeQuery.length > 0) {
+                                            <a (click)="navigateToWithQuery(grandchildRoute.routeQuery[0], grandchildRoute.routeQuery[1])"
+                                                pRipple
+                                                class="flex align-items-center cursor-pointer p-3 border-round text-700 hover:surface-100 transition-duration-150 transition-colors p-ripple">
+                                                <i class="mr-2" [class]="grandchildRoute.icon + ' mr-2'"></i>
+                                                <span class="font-medium">{{ grandchildRoute.name }}</span>
+                                            </a>
+                                            }
+                                            @else {
+                                            <a (click)="navigateTo(grandchildRoute.route)" pRipple
+                                                class="flex align-items-center cursor-pointer p-3 border-round text-700 hover:surface-100 transition-duration-150 transition-colors p-ripple">
+                                                <i [class]="grandchildRoute.icon + ' mr-2'"></i>
+                                                <span class="font-medium">{{ grandchildRoute.name }}</span>
+                                            </a>
+                                            }
+                                        </li>
+                                        }
+                                    </ul>
+                                </li>
+                                } @else {
+                                @if (childrenRoute.routeQuery.length > 0) {
+                                <li>
+                                    <a pRipple
+                                        (click)="navigateToWithQuery(childrenRoute.routeQuery[0], childrenRoute.routeQuery[1])"
+                                        class="flex align-items-center cursor-pointer p-3 border-round text-700 hover:surface-100 transition-duration-150 transition-colors p-ripple">
+                                        <i [class]="childrenRoute.icon + ' mr-2'"></i>
+                                        <span class="font-medium">{{ childrenRoute.name }}</span>
+                                    </a>
+                                </li>
+                                }
+                                @else {
+                                <li>
+                                    <a pRipple (click)="navigateTo(childrenRoute.route)"
+                                        class="flex align-items-center cursor-pointer p-3 border-round text-700 hover:surface-100 transition-duration-150 transition-colors p-ripple">
+                                        <i [class]="childrenRoute.icon + ' mr-2'"></i>
+                                        <span class="font-medium">{{ childrenRoute.name }}</span>
+                                    </a>
+                                </li>
+                                }
+
+                                }
+                                }
+                            </ul>
+                        </li>
+                    </ul>
+                    }
+                </div>
+
+                <div class="mt-auto">
+                    <hr class="mb-3 mx-3 border-top-1 border-none surface-border" />
+                    <a pRipple (click)="navigateToMasterSettings()"
+                        class="m-3 flex align-items-center cursor-pointer p-3 gap-2 border-round text-700 hover:surface-100 transition-duration-150 transition-colors p-ripple">
+                        <p-avatar image={{avatarUrl}} shape="circle" />
+                        <span class="font-bold">{{fullName}}</span>
+                    </a>
+                    <div class="container-bottom">
+                        <app-button-theme></app-button-theme>
+                        <button (click)="logOut()"><i class="pi pi-sign-out" style="font-size: 1.2rem"></i></button>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+    </p-drawer>
+    <p-button (click)="sidebarVisible = true" [severity]="'info'"
+        [style]="{'padding': '0.5rem', 'backgroundColor': '#054','border': 'none'}">
+        <i class="pi pi-bars" style="font-size: 1.5rem; color: #FFF;"></i>
+    </p-button>
+</div>

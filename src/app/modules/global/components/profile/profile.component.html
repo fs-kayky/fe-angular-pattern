@@ -1,0 +1,58 @@
+<div class="avatar-ring" (click)="user.toggle($event)">
+    <p-avatar class="header-image" [image]="avatarUrl" shape="circle" size="large"></p-avatar>
+</div>
+
+<p-popover #user>
+    <div class="popover_body">
+        <div class="user-header">
+            <div class="top-section">
+                <div>
+                </div>
+
+                <div class="user_email">
+                    <h3>{{ userData?.user?.email }}</h3>
+                </div>
+
+                <div (click)="user.toggle($event)" class="modal">
+                    <i class="pi pi-times"></i>
+                </div>
+            </div>
+
+            <div class="middle-section">
+                <div class="user-img">
+                    <div class="inside-avatar-ring">
+                        <p-avatar class="insider-image" [image]="avatarUrl" shape="circle" [size]="'xlarge'" />
+                    </div>
+                </div>
+
+                <div class="user-name">
+                    <h3>Olá, {{userData?.user?.firstName}} {{userData?.user?.lastName}}!</h3>
+                </div>
+
+                <div class="user-config-btn" pButton outlined="true" rounded="true"
+                    (click)="navigateToMasterSettings()">
+                    <div class="btn-wrapper">
+                        <h3>Gerenciar sua Conta Bagaggio</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-section">
+                <div class="top-card" (click)="navigateToMasterSettings()" pButton>
+                    <i class="pi pi-cog flex align-items-center mr-2"></i>
+                    Configurações
+                </div>
+
+                <div class="content-card" pButton>
+                    <i class="pi pi-bell flex align-items-center mr-2"></i>
+                    Notificações
+                </div>
+
+                <div (click)="handleLogOut()" class="bottom-card" pButton>
+                    <i class="pi pi-sign-out"></i>
+                    <h3>Sair</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</p-popover>

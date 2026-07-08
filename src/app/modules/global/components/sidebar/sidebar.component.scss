@@ -1,0 +1,88 @@
+.close-icon {
+  button {
+    background-color: transparent;
+    border-radius: 15px;
+    border-style: none;
+    cursor: pointer;
+
+    :nth-child(1) {
+      padding: 2px;
+    }
+  }
+}
+
+@keyframes slidedown {
+    0% {
+        max-height: 0
+    }
+
+    to {
+        max-height: auto
+    }
+}
+
+.animate-slidedown {
+    animation: slidedown .45s ease-in-out
+}
+
+@keyframes slideup {
+    0% {
+        max-height: 1000px
+    }
+
+    to {
+        max-height: 0
+    }
+}
+
+.animate-slideup {
+    animation: slideup .45s cubic-bezier(0,1,0,1)
+}
+
+.container-bottom {
+  // background-color: red;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: 20px;
+  padding-right: 20px;
+  margin-bottom: 10px;
+
+  button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+  }
+}
+
+.logo-img {
+  width: 15%;
+  height: auto;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #aaa;
+  border-radius: 5px;
+}
+
+.main-div {
+  z-index: 999 !important;
+}
+
+.shadow-div {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+
+  background: rgba(0, 0, 0, 0.5);
+
+  z-index: 99;
+}

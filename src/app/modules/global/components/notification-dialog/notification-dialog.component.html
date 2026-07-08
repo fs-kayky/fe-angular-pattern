@@ -1,0 +1,50 @@
+<div class="shadow-div" [ngStyle]="{'display': visible ? 'inline': 'none', 'opacity': visible ? '1': '0'}" (click)="customClose()"></div>
+<p-dialog header="Central de Notificações" class="main-div custom-dialog" [modal]="false" [(visible)]="visible" [style]="{ width: '35rem'}" [breakpoints]="{ '960px': '75vw', '640px': '100vw' }" (onHide)="customClose()">
+  <p-tabs value="0">
+    <p-tablist>
+      <p-tab value="0">Novas</p-tab>
+      <p-tab value="1">Todas</p-tab>
+    </p-tablist>
+
+    <p-tabpanels>
+      <p-tabpanel value="0">
+        <div *ngIf="unreadNotifications.length > 0; else noNewNotifications">
+          <div *ngFor="let notification of unreadNotifications" class="mb-3 p-3 border-round border-1 border-300 bg-blue-50 relative">
+            <div class="flex flex-column gap-1 mb-2 pr-5">
+              <h3 class="m-0 text-primary">{{ notification.title }}</h3>
+              <small class="text-500">
+                <span *ngIf="notification.created_at || notification.createdAt">Postada em: {{ (notification.created_at || notification.createdAt) | date:'dd/MM/yyyy HH:mm' }} • </span>
+                <span *ngIf="notification.expires_at || notification.expiresAt">Expira em: {{ (notification.expires_at || notification.expiresAt) | date:'dd/MM/yyyy HH:mm' }}</span>
+              </small>
+            </div>
+            <div class="notification-text m-0 overflow-hidden" style="word-break: break-word; white-space: pre-line;" [innerHTML]="notification.body"></div>
+            
+            <button pButton icon="pi pi-check" class="p-button-rounded p-button-text p-button-sm absolute top-0 right-0 m-2" 
+              (click)="markAsSeen(notification)" pTooltip="Marcar como lida"></button>
+          </div>
+        </div>
+        <ng-template #noNewNotifications>
+          <p class="notification-text text-center text-500 py-5">Você está em dia! Nenhuma notificação nova.</p>
+        </ng-template>
+      </p-tabpanel>
+
+      <p-tabpanel value="1">
+        <div *ngIf="allNotifications.length > 0; else noNotifications">
+          <div *ngFor="let notification of allNotifications" class="mb-3 p-3 border-round border-1 border-300" [ngClass]="{'bg-blue-50': !notification.seen}">
+            <div class="flex flex-column gap-1 mb-2">
+              <h3 class="m-0" [ngClass]="{'text-primary': !notification.seen}">{{ notification.title }}</h3>
+              <small class="text-500">
+                <span *ngIf="notification.created_at || notification.createdAt">Postada em: {{ (notification.created_at || notification.createdAt) | date:'dd/MM/yyyy HH:mm' }} • </span>
+                <span *ngIf="notification.expires_at || notification.expiresAt">Expira em: {{ (notification.expires_at || notification.expiresAt) | date:'dd/MM/yyyy HH:mm' }}</span>
+              </small>
+            </div>
+            <div class="notification-text m-0 overflow-hidden" style="word-break: break-word; white-space: pre-line;" [innerHTML]="notification.body"></div>
+          </div>
+        </div>
+        <ng-template #noNotifications>
+          <p class="notification-text text-center text-500 py-5">Nenhuma notificação disponível.</p>
+        </ng-template>
+      </p-tabpanel>
+    </p-tabpanels>
+  </p-tabs>
+</p-dialog>
